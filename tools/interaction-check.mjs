@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';import {articles} from '../site/assets/data.mjs';
+let active;class El{constructor(){this.value='';this.textContent='';this.dataset={};this.hidden=false;this.disabled=false;this.handlers={};this.attrs={};this.children=new Map();this.options=[];this.rows=[]}querySelector(k){if(!this.children.has(k))this.children.set(k,new El());return this.children.get(k)}querySelectorAll(k){return k==='button[data-action]'?['up','down','remove'].map(action=>{const b=this.querySelector('button[data-action='+action+']');b.dataset.action=action;return b}):[]}addEventListener(k,v){this.handlers[k]=v}fire(k,e={}){this.handlers[k]?.(e)}setAttribute(k,v){this.attrs[k]=v}getAttribute(k){return this.attrs[k]??null}focus(){active=this}append(row){this.rows=this.rows.filter(r=>r!==row);this.rows.push(row)}}
+const nodes=new Map(),get=k=>{if(!nodes.has(k))nodes.set(k,new El());return nodes.get(k)};
+const rows=articles.map(a=>Object.assign(new El(),{dataset:{row:a.id}}));get('[data-board]').rows=[...rows];get('#article-choice').options=[{value:'',disabled:false},...articles.map(a=>({value:a.id,disabled:false}))];
+globalThis.document={querySelector:get,querySelectorAll:s=>s==='[data-row]'?rows:[],addEventListener(){}};
+await import('../site/assets/app.mjs');
+const order=()=>get('[data-board]').rows.filter(r=>!r.hidden).map(r=>r.dataset.row),row=id=>rows.find(r=>r.dataset.row===id),budget=()=>get('[data-budget]').textContent;
+assert.equal(budget(),'18 / 24 pages');assert.deepEqual(order(),['margin','sequence','opening']);
+function add(id){get('#article-choice').value=id;get('#article-choice').fire('input');get('[data-add]').fire('click')}
+add('rhythm');assert.equal(budget(),'24 / 24 pages');add('fold');assert.match(get('[data-status]').textContent,/Not enough/);assert.deepEqual(order(),['margin','sequence','opening','rhythm']);
+const margin=row('margin').querySelector('select[data-pages]');margin.value='8';margin.fire('input');assert.equal(margin.value,'6');assert.match(get('[data-status]').textContent,/Not enough/);
+const up=row('opening').querySelector('button[data-action=up]');up.fire('click');assert.deepEqual(order(),['margin','opening','sequence','rhythm']);assert.equal(active,up);assert.equal(row('sequence').querySelector('[data-range]').textContent,'pp. 13–16');
+row('rhythm').querySelector('button[data-action=remove]').fire('click');assert.equal(budget(),'18 / 24 pages');const seq=row('sequence').querySelector('select[data-pages]');seq.value='8';seq.fire('input');assert.equal(budget(),'22 / 24 pages');assert.equal(row('sequence').querySelector('[data-range]').textContent,'pp. 13–20');
+get('[data-reset]').fire('click');assert.deepEqual(order(),['margin','sequence','opening']);assert.equal(budget(),'18 / 24 pages');console.log('PASS actual generated app synthetic DOM: initial order/budget, add/overflow, allocation rollback, move/focus, remove and reset.');
