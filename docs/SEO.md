@@ -1,0 +1,2 @@
+# SEO
+The catalogue base URL generates every route's canonical, internal prefix and sitemap. Eleven canonical pages include individual article titles/descriptions; custom 404 is noindex and has no canonical. The issue and desk have unique descriptive metadata and Open Graph title/description. Robots lists sitemap. Keep article identifiers stable and regenerate when moving domains. No fictional contributor credentials, actual publication dates, commercial availability, newsletter or paywall metadata should be added.
