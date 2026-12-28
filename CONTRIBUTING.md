@@ -1,0 +1,2 @@
+# Contributing
+Provide independently authored visual notes and meaningful editorial prose. Keep the fictional disclosure and valid page model; no actual publishing/printing instructions, copied magazine art, private material, commercial claims or external service. Update source, regenerate, run all tests and distinguish actual browser results from synthetic DOM checks. Preserve accessible controls and focus.
