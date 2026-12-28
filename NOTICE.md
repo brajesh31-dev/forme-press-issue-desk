@@ -1,0 +1,1 @@
+Fictional independent issue demonstration. All geometric artwork, text and code independently authored; no existing magazine, actual contributors, printing instructions or third-party assets. No licence grant or publication.
