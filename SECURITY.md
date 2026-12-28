@@ -1,0 +1,2 @@
+# Security
+This static fictional issue desk has no credentials, backend, storage, external runtime connections, data submissions, publishing, commerce, downloads or uploads. Source content is escaped. The model accepts only known synthetic IDs and bounded even allocations within capacity. CSP blocks form submission, connections and objects; SVG checks reject embedded/nonlocal content and handlers. Report actual defects privately with synthetic examples; never post private data or weaken security gates.
